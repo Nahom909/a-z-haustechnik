@@ -1,3 +1,4 @@
+@font-face{font-family:Geist;src:url(vendor/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* 4M Gebäudetechnik GmbH
    Apple-nah: helle Fläche #F5F5F7, schwarze Bühnen, runde Karten, Pillen-Knöpfe, Geist.
    Farbregel: Rot und Blau (Volltöne, angelehnt an RAL 3020 und 5017) nur im Logo und für die Leitungen im Haus.
@@ -451,26 +452,6 @@ section.sec{padding-block:clamp(4.5rem,9vw,8rem)}
   @keyframes up{to{transform:none}}
   @keyframes fade{to{opacity:1}}
 }
-
-/* ---------- Code-Sperre ---------- */
-.gate{position:fixed;inset:0;z-index:300;background:var(--bg);display:none;place-items:center;padding:24px}
-html.locked .gate{display:grid}
-html.locked body > *:not(.gate){display:none!important}
-.gate-box{width:min(440px,100%);text-align:center;background:var(--card);border-radius:var(--r-xl);padding:44px 34px 34px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
-.gate-box img{width:min(260px,76%);height:auto;margin:0 auto 30px}
-.gate-box p{color:var(--ink-3);font-size:.98rem}
-.pins{display:flex;justify-content:center;gap:10px;margin:22px 0 14px}
-.pins input{
-  width:58px;height:66px;text-align:center;font:600 1.7rem var(--f);font-variant-numeric:tabular-nums;
-  border:1px solid rgba(0,0,0,.12);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);caret-color:var(--ink);
-  transition:border-color .15s ease,box-shadow .15s ease;
-}
-.pins input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(0,0,0,.08)}
-.gate.bad .pins input{border-color:var(--ink);border-style:dashed}
-.gate.bad .pins{animation:nudge .32s var(--ease-out)}
-@keyframes nudge{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}100%{transform:none}}
-.gate-msg{min-height:1.5em;font-size:.9rem;font-weight:500;color:var(--ink)}
-.gate-foot{margin-top:26px;font-size:.82rem;color:var(--ink-3)}
 
 /* ---------- SVG-Schema (Rückfall ohne WebGL) ---------- */
 .schema{height:auto;overflow:visible}

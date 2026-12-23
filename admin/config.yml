@@ -41,6 +41,7 @@ collections:
     - label: Bürozeiten
       name: buero
       widget: string
+      required: false
     - label: Geschäftsführung
       name: geschaeftsfuehrung
       widget: string

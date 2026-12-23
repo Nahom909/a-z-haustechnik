@@ -8,7 +8,7 @@ import re
 
 OUT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = OUT / "content"
-V = "20261105c"  # bei jeder Änderung an CSS/JS erhöhen, damit Browser nicht die alte Datei aus dem Cache nehmen
+V = "20261224a"  # bei jeder Änderung an CSS/JS erhöhen, damit Browser nicht die alte Datei aus dem Cache nehmen
 
 
 def load(name):
@@ -41,7 +41,7 @@ ADRESSE = f'{SITE["strasse"]}, {SITE["plz"]} {SITE["ort"]}'
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=" + html.escape(
     __import__("urllib.parse", fromlist=["quote_plus"]).quote_plus(ADRESSE), quote=True)
 
-THREE = """<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+THREE = """<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
 <script type="module" src="assets/house3d.js?v=__V__"></script>""".replace("__V__", V)
 
 # Einladungs- und Passwort-Links von Netlify Identity landen auf der Startseite; von dort weiter ins CMS.
@@ -56,7 +56,6 @@ def head(title, desc, three=False, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F5F5F7">
 <meta property="og:title" content="{FIRMA}">
 <meta property="og:description" content="{TAGLINE}">
@@ -64,10 +63,7 @@ def head(title, desc, three=False, extra=""):
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="assets/vendor/phosphor/style.css">
 <link rel="stylesheet" href="assets/site.css?v={V}">
 {IDENTITY}
 <script src="assets/site.js?v={V}"></script>
@@ -275,6 +271,8 @@ bento = "\n".join([
 U = C["ueber"]
 facts = "\n".join(f'          <div><dt>{e(f["label"])}</dt><dd>{e(f["wert"])}</dd></div>' for f in U["fakten"])
 K = C["kontakt"]
+# Bürozeiten nur zeigen, wenn sie in den Firmendaten stehen
+buero_li = (f'          <li><span class="ic"><i class="ph ph-clock" aria-hidden="true"></i></span><div><small>Bürozeiten</small><span class="v">{e(SITE["buero"])}</span></div></li>' if SITE.get("buero") else "")
 R = load("rechner")
 
 
@@ -295,7 +293,7 @@ JSONLD = json.dumps({
     "description": "Heizung, Klima und Sanitär: Planung, Einbau und Wartung.",
     "address": {"@type": "PostalAddress", "streetAddress": SITE["strasse"], "postalCode": SITE["plz"],
                 "addressLocality": SITE["ort"], "addressCountry": "DE"},
-    "areaServed": "Rhein-Main-Gebiet", "openingHours": "Mo-Fr 08:00-17:00", "logo": "assets/logo-full.png",
+    "areaServed": "Rhein-Main-Gebiet", "logo": "assets/logo-full.png",
 }, ensure_ascii=False)
 
 INDEX = head(C["seo"]["titel"], C["seo"]["beschreibung"], three=True,
@@ -406,7 +404,7 @@ INDEX = head(C["seo"]["titel"], C["seo"]["beschreibung"], three=True,
           <li><span class="ic"><i class="ph ph-phone" aria-hidden="true"></i></span><div><small>Telefon</small><a href="{TEL}">{e(SITE['telefon'])}</a></div></li>
           <li><span class="ic"><i class="ph ph-envelope-simple" aria-hidden="true"></i></span><div><small>E-Mail</small><a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></div></li>
           <li><span class="ic"><i class="ph ph-map-pin" aria-hidden="true"></i></span><div><small>Adresse</small><a href="{MAPS}" target="_blank" rel="noopener">{e(ADRESSE)}</a></div></li>
-          <li><span class="ic"><i class="ph ph-clock" aria-hidden="true"></i></span><div><small>Bürozeiten</small><span class="v">{e(SITE['buero'])}</span></div></li>
+{buero_li}
         </ul>
       </div>
 

@@ -1,82 +1,13 @@
-/* 4M Gebäudetechnik GmbH: Code-Sperre, Navigation, Scroll-Bühne, Einblenden, Formular */
+/* 4M Gebäudetechnik GmbH: Navigation, Scroll-Bühne, Einblenden, Formular */
 (function () {
   "use strict";
 
-  var CODE = "1292";
-  var KEY = "m4-vorschau";
   var root = document.documentElement;
   root.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Gemeinsamer Zustand für das 3D-Haus (assets/house3d.js liest ihn in jedem Frame)
   window.M4 = { p: 0, k: "intro", ready: false };
-
-  // ---------- Code-Sperre (Vorschau) ----------
-  var unlocked = false;
-  try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
-  if (!unlocked) root.classList.add("locked");
-
-  function buildGate() {
-    var g = document.createElement("div");
-    g.className = "gate";
-    g.setAttribute("role", "dialog");
-    g.setAttribute("aria-modal", "true");
-    g.setAttribute("aria-labelledby", "gate-t");
-    g.innerHTML =
-      '<form class="gate-box" novalidate>' +
-      '<img src="assets/logo-full.svg" alt="4M Gebäudetechnik GmbH" width="702" height="234">' +
-      '<p id="gate-t">Diese Vorschau ist geschützt. Bitte geben Sie den Zugangscode ein.</p>' +
-      '<div class="pins">' +
-      [0, 1, 2, 3].map(function (i) {
-        return '<input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Ziffer ' + (i + 1) + '">';
-      }).join("") +
-      "</div>" +
-      '<div class="gate-msg" aria-live="polite"></div>' +
-      '<p class="gate-foot">4M Gebäudetechnik GmbH, Frankfurt am Main</p>' +
-      "</form>";
-    document.body.appendChild(g);
-
-    var pins = [].slice.call(g.querySelectorAll("input"));
-    var msg = g.querySelector(".gate-msg");
-    function value() { return pins.map(function (p) { return p.value; }).join(""); }
-    function check() {
-      if (value().length < 4) return;
-      if (value() === CODE) {
-        try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-        root.classList.remove("locked");
-        g.remove();
-        afterUnlock();
-      } else {
-        g.classList.remove("bad");
-        void g.offsetWidth;
-        g.classList.add("bad");
-        msg.textContent = "Der Code stimmt nicht. Bitte erneut versuchen.";
-        pins.forEach(function (p) { p.value = ""; });
-        pins[0].focus();
-      }
-    }
-    pins.forEach(function (p, i) {
-      p.addEventListener("input", function () {
-        p.value = p.value.replace(/\D/g, "").slice(-1);
-        g.classList.remove("bad");
-        msg.textContent = "";
-        if (p.value && i < 3) pins[i + 1].focus();
-        check();
-      });
-      p.addEventListener("keydown", function (e) {
-        if (e.key === "Backspace" && !p.value && i > 0) pins[i - 1].focus();
-      });
-      p.addEventListener("paste", function (e) {
-        var t = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 4);
-        if (!t) return;
-        e.preventDefault();
-        t.split("").forEach(function (d, k) { pins[k].value = d; });
-        check();
-      });
-    });
-    g.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); check(); });
-    pins[0].focus();
-  }
 
   // ---------- Anlagenschema (SVG) ----------
   // Ein Haus, drei Kreise. Weiß = Vorlauf/warm, Grau = Rücklauf/kalt. Pfade sind in Flussrichtung gezeichnet.
@@ -571,11 +502,10 @@
     render();
   }
 
-  // Nach dem Entsperren erscheint die ganze Seite auf einmal; der Browser kann dabei die Position
-  // verschieben (Fokus, Scroll-Verankerung). Deshalb ausdrücklich und ohne Animation nach oben.
+  // Beim Start kann der Browser die Position verschieben (Scroll-Verankerung). Deshalb ausdrücklich und ohne Animation nach oben.
   function toTop() { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
 
-  function afterUnlock() {
+  function start() {
     window.M4.ready = true;
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     initReveal();
@@ -594,7 +524,6 @@
     initNav();
     initSlots();
     initWizard();
-    if (root.classList.contains("locked")) buildGate();
-    else afterUnlock();
+    start();
   });
 })();

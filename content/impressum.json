@@ -1,6 +1,6 @@
 {
   "titel": "Impressum",
-  "hinweis": "Hinweis für die Vorschau: Alle Angaben in eckigen Klammern bitte durch die echten Daten ersetzen und vor Veröffentlichung prüfen lassen.",
+  "hinweis": "",
   "abschnitte": [
     {
       "titel": "Angaben gemäß § 5 DDG",
@@ -8,7 +8,7 @@
     },
     {
       "titel": "Vertreten durch",
-      "text": "{{geschaeftsfuehrung}}"
+      "text": "Geschäftsführer: {{geschaeftsfuehrung}}"
     },
     {
       "titel": "Kontakt",
@@ -16,15 +16,7 @@
     },
     {
       "titel": "Registereintrag",
-      "text": "Eintragung im Handelsregister\nRegistergericht: [Amtsgericht]\nRegisternummer: [HRB]"
-    },
-    {
-      "titel": "Umsatzsteuer-ID",
-      "text": "Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: [DE...]"
-    },
-    {
-      "titel": "Berufsrechtliche Angaben",
-      "text": "Zuständige Handwerkskammer: [Handwerkskammer]\nEintragung in die Handwerksrolle: [Gewerke, Nummer]"
+      "text": "Eintragung im Handelsregister\nRegistergericht: Amtsgericht Frankfurt am Main\nRegisternummer: HRB 145795"
     },
     {
       "titel": "Verbraucherstreitbeilegung",

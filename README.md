@@ -1,7 +1,7 @@
 # 4M Gebäudetechnik GmbH – Website (Vorschau)
 
 Onepager mit drei Gewerke-Unterseiten für einen SHK-Betrieb in Frankfurt am Main.
-Zugangscode der Vorschau: **1292** (wird pro Browsersitzung gemerkt).
+Seit 24.12.2026 freigeschaltet: kein Zugangscode, kein `noindex`, Schrift, Symbole und three.js liegen in `assets/vendor/`.
 
 ## Seiten
 - `index.html` – Start: Hero mit Anlagenschema, Leistungen, Ablauf, Einblicke, Über uns, Kontakt
@@ -11,7 +11,7 @@ Zugangscode der Vorschau: **1292** (wird pro Browsersitzung gemerkt).
 ## Gestaltung
 - Apple-nah, angelehnt an die Wirtshaus-an-der-Lahn-Vorschau: schwebende Glas-Navigation, runde Bühnen und Karten, Pillen-Knöpfe, Schrift Geist, Symbole Phosphor
 - Farben: Rot #C1121C und Blau #0E518D (angelehnt an RAL 3020 und RAL 5017) als Vollton, nur im Logo und für die Leitungen im 3D-Haus. Sonst schwarz, weiß, grau, keine Verläufe
-- Hero: das Haus als 3D-Anlagenschema (`assets/house3d.js`, three.js 0.170 per CDN). Beim Scrollen fährt die Kamera durch Heizung, Klima und Sanitär; Vorlauf rot, Rücklauf blau, Fließrichtung als hellere Striche. Unterseiten zeigen dasselbe Haus mit festem Gewerk
+- Hero: das Haus als 3D-Anlagenschema (`assets/house3d.js`, three.js lokal aus `assets/vendor/`). Beim Scrollen fährt die Kamera durch Heizung, Klima und Sanitär; Vorlauf rot, Rücklauf blau, Fließrichtung als hellere Striche. Unterseiten zeigen dasselbe Haus mit festem Gewerk
 - Ohne WebGL bleibt das SVG-Schema aus `assets/site.js` sichtbar, bei reduzierter Bewegung gibt es keine Scroll-Bühne
 
 ## Logo
@@ -54,8 +54,7 @@ Keine Personen, keine erkennbaren Herstellerlogos. Eigene Fotos ersetzen sie unt
 
 ## Offene Punkte
 - [ ] Preise im Anfrage-Assistenten mit dem Inhaber abstimmen, vor allem Bad und Wärmepumpe über 120 m²
-- [ ] Bürozeiten Mo bis Fr 8 bis 17 Uhr bestätigen
-- [ ] Gründungsjahr, HRB, USt-ID, Handwerkskammer
-- [ ] Eigene Fotos statt der Unsplash-Beispielbilder (dann Bildnachweis im Impressum anpassen)
-- [ ] Vor Livegang: Schrift, Symbole und three.js lokal einbinden, Formular-Endpunkt (`data-endpoint`), `noindex` entfernen, Code-Sperre entfernen
-- Hinweis: Die Code-Sperre ist clientseitig (Sichtschutz für die Vorschau, kein echter Zugriffsschutz).
+- [ ] USt-ID, Handwerkskammer, Handwerksrollennummer, Betriebshaftpflicht ins Impressum (CMS)
+- [ ] Innungsmitgliedschaft, Bürozeiten, Gründungsjahr
+- [ ] Eigene Fotos statt der Unsplash-Beispielbilder (dann Bildnachweis anpassen)
+- [ ] Herstellerliste bestätigen lassen

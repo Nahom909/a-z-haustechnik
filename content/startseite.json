@@ -143,7 +143,7 @@
   },
   "einblicke": {
     "titel": "Einblicke",
-    "text": "Aus unseren Projekten in Frankfurt und Umgebung.",
+    "text": "Beispielbilder aus unseren Gewerken.",
     "bilder": [
       {
         "bild": "images/projekt-1.webp",
@@ -193,16 +193,8 @@
         "wert": "Frankfurt, Offenbach, Rhein-Main"
       },
       {
-        "label": "Gegründet",
-        "wert": "[Gründungsjahr]"
-      },
-      {
         "label": "Geschäftsführung",
         "wert": "{{geschaeftsfuehrung}}"
-      },
-      {
-        "label": "Bürozeiten",
-        "wert": "Mo bis Fr, 8 bis 17 Uhr"
       }
     ]
   },
